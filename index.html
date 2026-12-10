@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Elden Ring GB</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111;
+            overflow: hidden;
+        }
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="game"></div>
+    <script>
+        const cdnBase = "https://" + "cdn.emulatorjs.org" + "/stable/data/";
+        window.EJS_player = "#game";
+        window.EJS_core = "gb";
+        window.EJS_gameName = "Elden Ring GB";
+        window.EJS_color = "#c5a059";
+        window.EJS_pathtodata = cdnBase;
+        window.EJS_gameUrl = "game.gb";
+
+        window.EJS_defaultControls = {
+            0: {
+                0: { 'value': 'z', 'value2': 'BUTTON_2' },      // Game Boy B (Attack)
+                2: { 'value': 'shift', 'value2': 'SELECT' },    // Select
+                3: { 'value': 'enter', 'value2': 'START' },     // Start
+                4: { 'value': 'w', 'value2': 'DPAD_UP' },       // Up
+                5: { 'value': 's', 'value2': 'DPAD_DOWN' },     // Down
+                6: { 'value': 'a', 'value2': 'DPAD_LEFT' },     // Left
+                7: { 'value': 'd', 'value2': 'DPAD_RIGHT' },    // Right
+                8: { 'value': 'x', 'value2': 'BUTTON_1' }       // Game Boy A (Roll/Interact)
+            }
+        };
+
+        const loader = document.createElement("script");
+        loader.src = cdnBase + "loader.js";
+        document.body.appendChild(loader);
+    </script>
+</body>
+</html>
